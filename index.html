@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Dancing Script', cursive;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Corazones flotantes */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b9d;
+            transform: rotate(45deg);
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.7;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b9d;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(45deg); }
+            50% { transform: translateY(-20px) rotate(45deg); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 107, 157, 0.1), transparent);
+            animation: shimmer 3s ease-in-out infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .title {
+            font-size: 3em;
+            color: #333;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1); }
+            to { text-shadow: 2px 2px 20px rgba(255, 107, 157, 0.5); }
+        }
+
+        .date {
+            font-size: 1.2em;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .letter-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .letter-text {
+            font-size: 1.4em;
+            line-height: 1.8;
+            color: #444;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+
+        .signature {
+            text-align: right;
+            font-size: 1.6em;
+            color: #ff6b9d;
+            font-weight: 600;
+            margin-top: 30px;
+        }
+
+        .cursor {
+            display: inline-block;
+            background-color: #ff6b9d;
+            width: 2px;
+            height: 1.2em;
+            animation: blink 1s infinite;
+            margin-left: 2px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b9d;
+            opacity: 0;
+            animation: musicFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes musicFloat {
+            0% { 
+                opacity: 0;
+                transform: translateY(0) rotate(0deg);
+            }
+            20% { 
+                opacity: 1;
+            }
+            80% { 
+                opacity: 1;
+            }
+            100% { 
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Corazones flotantes -->
+    <div class="heart" style="top: 10%; left: 10%; animation-delay: 0s;"></div>
+    <div class="heart" style="top: 20%; right: 10%; animation-delay: 2s;"></div>
+    <div class="heart" style="bottom: 30%; left: 15%; animation-delay: 4s;"></div>
+    <div class="heart" style="bottom: 10%; right: 20%; animation-delay: 1s;"></div>
+    <div class="heart" style="top: 50%; left: 5%; animation-delay: 3s;"></div>
+    <div class="heart" style="top: 70%; right: 5%; animation-delay: 5s;"></div>
+
+    <!-- Notas musicales -->
+    <div class="music-note" style="top: 15%; left: 20%; animation-delay: 1s;">♪</div>
+    <div class="music-note" style="top: 25%; right: 15%; animation-delay: 3s;">♫</div>
+    <div class="music-note" style="bottom: 40%; left: 10%; animation-delay: 5s;">♪</div>
+    <div class="music-note" style="bottom: 20%; right: 25%; animation-delay: 2s;">♫</div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Para Ti, Mi Amor</h1>
+            <p class="date" id="current-date"></p>
+        </div>
+        
+        <div class="letter-content">
+            <div class="letter-text">
+                <span id="typed-text"></span><span class="cursor"></span>
+            </div>
+            <div class="signature" id="signature" style="opacity: 0;">
+                Con todo mi amor,<br>
+                Tu niño Jesus ❤️
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Configurar la fecha actual
+        const today = new Date();
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        document.getElementById('current-date').textContent = today.toLocaleDateString('es-ES', options);
+
+        // El texto de tu carta de amor (personalízalo aquí)
+        const loveMessage = `Mi querida amor,
+
+Cada día que pasa me doy cuenta de lo afortunado que soy de tenerte en mi vida. Eres la luz que ilumina mis mañanas y la paz que acompaña mis noches.
+
+Tu sonrisa tiene el poder de convertir cualquier día gris en uno lleno de colores. Tus ojos son el hogar donde mi alma encuentra descanso, y tu risa es la melodía favorita de mi corazón.
+
+Quiero que sepas que cada momento contigo es un regalo que atesoro profundamente. Desde nuestras conversaciones más profundas hasta nuestras risas más tontas, todo forma parte del hermoso tapiz de nuestro amor.
+
+Prometo estar a tu lado en cada aventura, apoyarte en cada sueño y amarte con toda la intensidad de la que soy capaz, hoy y siempre.
+
+Eres y serás siempre mi persona favorita en este mundo.`;
+
+        // Función para escribir el texto letra por letra
+        let i = 0;
+        const typedTextElement = document.getElementById('typed-text');
+        const signatureElement = document.getElementById('signature');
+
+        function typeWriter() {
+            if (i < loveMessage.length) {
+                typedTextElement.innerHTML += loveMessage.charAt(i);
+                i++;
+                
+                // Velocidad variable para hacer más natural la escritura
+                let speed = Math.random() * 100 + 50; // Entre 50 y 150ms
+                
+                // Pausas más largas después de puntos y comas
+                if (loveMessage.charAt(i-1) === '.' || loveMessage.charAt(i-1) === ',') {
+                    speed += 300;
+                }
+                
+                // Pausa extra larga después de párrafos
+                if (loveMessage.charAt(i-1) === '\n') {
+                    speed += 500;
+                }
+                
+                setTimeout(typeWriter, speed);
+            } else {
+                // Mostrar la firma después de terminar el texto
+                setTimeout(() => {
+                    signatureElement.style.opacity = '1';
+                    signatureElement.style.transition = 'opacity 2s ease-in-out';
+                }, 1000);
+            }
+        }
+
+        // Iniciar la animación de escritura después de un pequeño delay
+        setTimeout(typeWriter, 1500);
+
+        // Crear corazones aleatorios cada cierto tiempo
+        function createRandomHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.position = 'fixed';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = Math.random() * 100 + 'vh';
+            heart.style.animationDelay = Math.random() * 3 + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            
+            document.body.appendChild(heart);
+            
+            // Eliminar el corazón después de la animación
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        // Crear corazones aleatorios cada 3 segundos
+        setInterval(createRandomHeart, 3000);
+    </script>
+</body>
+</html>
